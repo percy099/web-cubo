@@ -1,0 +1,30 @@
+# Material interno (originales, mockups, PDFs de marca)
+research/
+uploads/
+
+# Bundle generado por Claude Design — se regenera, no se versiona
+CUBO Web (standalone).html
+
+# Claude Code — configuración local, memoria, docs internas
+.claude/
+.claudeignore
+CLAUDE.md
+CLAUDE.local.md
+
+# macOS / Windows / Linux — basura del sistema de archivos
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# Editores
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs y temporales
+*.log
+.tmp/
+.cache/
