@@ -37,28 +37,33 @@ function useReveal() {
 }
 
 function Nav() {
+  const [open, setOpen] = useStateA(false);
+  const close = () => setOpen(false);
   return (
-    <nav className="nav">
-      <a className="brand" href="#top">
+    <nav className={`nav ${open ? 'is-open' : ''}`}>
+      <a className="brand" href="#top" onClick={close}>
         <CuboMark />
         <span>CUBO</span>
       </a>
       <ul>
-        <li style={{ fontSize: "16px" }}><a href="#quiz">Encuentra tu equipo</a></li>
-        <li style={{ fontSize: "16px" }}><a href="#soluciones">Soluciones</a></li>
-        <li style={{ fontSize: "16px" }}><a href="#equipo">Equipo</a></li>
+        <li style={{ fontSize: "16px" }}><a href="#quiz" onClick={close}>Encuentra tu equipo</a></li>
+        <li style={{ fontSize: "16px" }}><a href="#soluciones" onClick={close}>Soluciones</a></li>
+        <li style={{ fontSize: "16px" }}><a href="#equipo" onClick={close}>Equipo</a></li>
       </ul>
-      <a className="cta" href="https://wa.me/51920768860?text=Hola%20solicito%20informaci%C3%B3n" target="_blank" rel="noopener">
+      <a className="cta" href="https://wa.me/51920768860?text=Hola%20solicito%20informaci%C3%B3n" target="_blank" rel="noopener" onClick={close}>
         <span className="dot"></span>
         WhatsApp
       </a>
+      <button className="nav-toggle" aria-label="Menú" aria-expanded={open} onClick={() => setOpen(!open)}>
+        <span></span><span></span><span></span>
+      </button>
     </nav>);
 
 }
 
 function Hero() {
   return (
-    <section className="hero" id="top" style={{ padding: "0px 0px 130px" }}>
+    <section className="hero" id="top">
       <div className="hero-left">
         <h1>
           <span className="block">Piensa</span>
@@ -86,16 +91,17 @@ function Hero() {
 function Marquee() {
   const phrases =
   <>
-      <span>Desarrollo</span><span className="dot"></span>
-      <span>Función</span><span className="dot"></span>
-      <span>Innovación</span><span className="dot"></span>
-      <span className="em">Piensa en forma.</span><span className="dot"></span>
+      <span>Desarrollo</span>
+      <span>Función</span>
+      <span>Innovación</span>
+      <span className="em">Piensa en forma.</span>
     </>;
 
   return (
     <div className="marquee">
       <div className="marquee-track">
-        {phrases}{phrases}{phrases}{phrases}
+        <div className="marquee-half" aria-hidden="false">{phrases}</div>
+        <div className="marquee-half" aria-hidden="true">{phrases}</div>
       </div>
     </div>);
 
@@ -120,7 +126,7 @@ function Manifesto() {
 
 function Philosophy() {
   return (
-    <section className="philosophy philosophy-bridge" style={{ gap: "0px", margin: "30px 0px 0px" }}>
+    <section className="philosophy philosophy-bridge">
       <div className="philosophy-bridge-inner reveal">
         <h2 className="bridge-headline">
           Comprar tecnología<br />
@@ -241,7 +247,7 @@ function Solutions() {
 
 function Lenovo() {
   return (
-    <section className="lenovo" style={{ padding: "100px 0px 5px" }}>
+    <section className="lenovo">
       <div className="lenovo-inner reveal">
         <div className="lenovo-left">
           <div className="eyebrow">— DISTRIBUIDOR OFICIAL</div>
@@ -249,7 +255,7 @@ function Lenovo() {
           <p>Ser distribuidores oficiales de Lenovo nos garantiza ofrecer equipamiento certificado, duradero y adaptado a las necesidades específicas de cada usuario. Nada que vendemos llega por accidente.</p>
         </div>
         <div className="lenovo-right">
-          <div className="lenovo-logo-block" aria-label="Lenovo — distribuidor oficial" style={{ width: "450px", height: "150px", opacity: "1" }}>
+          <div className="lenovo-logo-block" aria-label="Lenovo — distribuidor oficial">
             <img src="assets/lenovo-logo.png" alt="Lenovo" />
             <span className="lenovo-corner mono">— PARTNER</span>
             <span className="lenovo-corner-br mono">OFICIAL ·</span>
@@ -308,7 +314,7 @@ function Contact() {
   };
 
   return (
-    <section className="contact" id="contacto" style={{ padding: "0px 0px 100px" }}>
+    <section className="contact" id="contacto">
       <div className="section-eyebrow reveal">CONTACTO / COTIZACIÓN</div>
       <div className="contact-inner">
         <div className="contact-left reveal">
