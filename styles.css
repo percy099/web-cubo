@@ -1180,7 +1180,7 @@ footer.footer {
   display: flex; align-items: center; justify-content: center;
 }
 .detail-close:hover { border-color: var(--gold-text); color: var(--gold-text); }
-.detail-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 48px; }
+.detail-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 48px; align-items: start; }
 .detail-media {
   aspect-ratio: 1 / 1; position: relative; display: flex; align-items: center; justify-content: center;
   background: repeating-linear-gradient(135deg, rgba(231,203,143,0.14) 0px, rgba(231,203,143,0.14) 2px, transparent 2px, transparent 10px);
