@@ -2,11 +2,11 @@
 const { useState: useStateP, useEffect: useEffectP, useRef: useRefP } = React;
 
 const LINEAS = {
-  essential: { name: 'Essential', desc: 'Lo indispensable, bien hecho.' },
-  performance: { name: 'Performance', desc: 'Que el equipo nunca sea el cuello de botella.' },
-  gamer: { name: 'Gamer', desc: 'Potencia gráfica para gráficos ultrarrealistas.' },
-  designer: { name: 'Designer', desc: 'Color preciso, GPU y memoria para contenido.' },
-  programmer: { name: 'Programmer', desc: 'Núcleos, RAM y disco pensados para código.' }
+  essential: { name: 'Essential', desc: 'Lo indispensable, bien hecho.', accent: '#e7cb8f' },
+  performance: { name: 'Performance', desc: 'Que el equipo nunca sea el cuello de botella.', accent: '#d1a25a' },
+  gamer: { name: 'Gamer', desc: 'Potencia gráfica para gráficos ultrarrealistas.', accent: '#c17a52' },
+  designer: { name: 'Designer', desc: 'Color preciso, GPU y memoria para contenido.', accent: '#d9a2a0' },
+  programmer: { name: 'Programmer', desc: 'Núcleos, RAM y disco pensados para código.', accent: '#a6a06a' }
 };
 
 const CATEGORIAS = { laptops: 'Laptops', monitores: 'Monitores', accesorios: 'Accesorios', docks: 'Docks' };
@@ -149,7 +149,7 @@ function LineaShelf({ lineaKey, items, onOpen }) {
   return (
     <div className="shelf">
       <div className="shelf-head">
-        <p className="shelf-desc">{l.desc}</p>
+        <p className="shelf-desc"><span className="dot" style={{ '--linea-accent': l.accent }}></span>{l.desc}</p>
         <span className="shelf-count mono">{items.length} {items.length === 1 ? 'equipo' : 'equipos'}</span>
       </div>
       <div className="shelf-track-wrap">
@@ -205,7 +205,7 @@ function Productos() {
     <section className="products" id="productos">
       <div className="section-eyebrow reveal">CATÁLOGO / {PRODUCTS.length} PRODUCTOS</div>
       <div className="products-head reveal">
-        <h2>Equipos elegidos, <em>no acumulados.</em></h2>
+        <h2>Menos opciones, <em>mejores decisiones.</em></h2>
         <p>Cinco líneas, cada una pensada para una forma distinta de trabajar. Elige la tuya.</p>
       </div>
 
@@ -214,7 +214,9 @@ function Productos() {
           <button
             key={key}
             className={`linea-tab ${activeLinea === key ? 'active' : ''}`}
+            style={{ '--linea-accent': l.accent }}
             onClick={() => setActiveLinea(key)}>
+            {activeLinea === key && <span className="tab-dot"></span>}
             {l.name}
           </button>
         ))}
