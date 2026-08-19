@@ -113,7 +113,7 @@ function Quiz() {
     let best = 'performance';
     let max = -1;
     Object.entries(scores).forEach(([k, v]) => {if (v > max) {max = v;best = k;}});
-    return PROFILES[best];
+    return { key: best, ...PROFILES[best] };
   };
 
   const reset = () => {setStep(0);setAnswers({});setDone(false);};
@@ -195,11 +195,14 @@ function Quiz() {
               </div>
             </div>
             <div className="actions">
-              <a className="btn btn-primary" href={waHref} target="_blank" rel="noopener">
-                Conversar por WhatsApp →
+              <a className="btn btn-primary" href={`?linea=${profile.key}#productos`}>
+                Ver equipos {profile.name} →
               </a>
-              <button className="btn btn-ghost" onClick={reset}>Reiniciar quiz</button>
+              <a className="btn btn-ghost" href={waHref} target="_blank" rel="noopener">
+                Conversar por WhatsApp
+              </a>
             </div>
+            <button className="quiz-back" onClick={reset}>Reiniciar quiz</button>
           </div>
         }
       </div>

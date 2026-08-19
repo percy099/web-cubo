@@ -86,8 +86,8 @@ function Hero() {
           Equipamiento tecnológico pensado, no improvisado. Cinco perfiles claros, hardware Lenovo certificado y la decisión correcta — no diez similares.
         </p>
         <div className="hero-cluster">
-          <a className="btn btn-primary" href="#quiz">
-            Encuentra tu equipo →
+          <a className="btn btn-primary" href="#productos">
+            Ver equipos →
           </a>
           <a className="btn btn-ghost" href="https://wa.me/51920768860?text=Hola%20solicito%20informaci%C3%B3n" target="_blank" rel="noopener">
             Hablar con un asesor
@@ -142,11 +142,11 @@ function Philosophy() {
     <section className="philosophy philosophy-bridge">
       <div className="philosophy-bridge-inner reveal">
         <h2 className="bridge-headline">
-          Comprar tecnología<br />
-          no debería <em>ser complicado.</em>
+          ¿Viste las 5 líneas y aún<br />
+          no sabes <em>cuál es la tuya?</em>
         </h2>
         <a className="bridge-cta" href="#quiz">
-          <span>Encuentra tu equipo en 4 preguntas</span>
+          <span>Resuélvelo en 4 preguntas</span>
           <span className="bridge-arrow">↓</span>
         </a>
       </div>
