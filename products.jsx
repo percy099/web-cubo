@@ -216,7 +216,7 @@ function Productos() {
             className={`linea-tab ${activeLinea === key ? 'active' : ''}`}
             style={{ '--linea-accent': l.accent }}
             onClick={() => setActiveLinea(key)}>
-            {activeLinea === key && <span className="tab-dot"></span>}
+            <span className="tab-dot"></span>
             {l.name}
           </button>
         ))}
