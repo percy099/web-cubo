@@ -38,7 +38,19 @@ function useReveal() {
 
 function Nav() {
   const [open, setOpen] = useStateA(false);
+  const [active, setActive] = useStateA('');
   const close = () => setOpen(false);
+
+  useEffectA(() => {
+    const ids = ['quiz', 'soluciones', 'productos', 'equipo'];
+    const els = ids.map((id) => document.getElementById(id)).filter(Boolean);
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) setActive(e.target.id); });
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+
   return (
     <nav className={`nav ${open ? 'is-open' : ''}`}>
       <a className="brand" href="#top" onClick={close}>
@@ -46,14 +58,14 @@ function Nav() {
         <span>CUBO</span>
       </a>
       <ul>
-        <li style={{ fontSize: "16px" }}><a href="#quiz" onClick={close}>Arriba Alianza</a></li>
-        <li style={{ fontSize: "16px" }}><a href="#soluciones" onClick={close}>Soluciones</a></li>
-        <li style={{ fontSize: "16px" }}><a href="#productos" onClick={close}>Productos</a></li>
-        <li style={{ fontSize: "16px" }}><a href="#equipo" onClick={close}>Equipo</a></li>
+        <li style={{ fontSize: "16px" }}><a href="#quiz" className={active === 'quiz' ? 'is-active' : ''} onClick={close}>Arriba Alianza</a></li>
+        <li style={{ fontSize: "16px" }}><a href="#soluciones" className={active === 'soluciones' ? 'is-active' : ''} onClick={close}>Soluciones</a></li>
+        <li style={{ fontSize: "16px" }}><a href="#productos" className={active === 'productos' ? 'is-active' : ''} onClick={close}>Productos</a></li>
+        <li style={{ fontSize: "16px" }}><a href="#equipo" className={active === 'equipo' ? 'is-active' : ''} onClick={close}>Equipo</a></li>
       </ul>
       <a className="cta" href="https://wa.me/51920768860?text=Hola%20solicito%20informaci%C3%B3n" target="_blank" rel="noopener" onClick={close}>
         <span className="dot"></span>
-        WhatsApp
+        <span className="cta-label">WhatsApp</span>
       </a>
       <button className="nav-toggle" aria-label="Menú" aria-expanded={open} onClick={() => setOpen(!open)}>
         <span></span><span></span><span></span>
@@ -304,11 +316,21 @@ function Team() {
 function Contact() {
   const [form, setForm] = useStateA({ name: '', email: '', org: '', tipo: 'Personal', perfil: 'No estoy seguro', mensaje: '' });
   const [sent, setSent] = useStateA(false);
-  const valid = form.name.trim() && form.email.trim() && form.mensaje.trim();
+  const [touched, setTouched] = useStateA({});
+  const [attempted, setAttempted] = useStateA(false);
+  const touch = (k) => setTouched((t) => ({ ...t, [k]: true }));
+
+  const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim());
+  const valid = form.name.trim() && form.email.trim() && emailValid && form.mensaje.trim();
+  const missing = [];
+  if (!form.name.trim()) missing.push('nombre');
+  if (!form.email.trim() || !emailValid) missing.push('email válido');
+  if (!form.mensaje.trim()) missing.push('mensaje');
+  const showHint = !valid && (attempted || touched.name || touched.email || touched.mensaje);
 
   const send = (e) => {
     e.preventDefault();
-    if (!valid) return;
+    if (!valid) { setAttempted(true); return; }
     const msg = `Hola CUBO 👋\n\n*Nombre:* ${form.name}\n*Email:* ${form.email}${form.org ? `\n*Empresa:* ${form.org}` : ''}\n*Tipo:* ${form.tipo}\n*Perfil:* ${form.perfil}\n\n${form.mensaje}`;
     window.open(`https://wa.me/51920768860?text=${encodeURIComponent(msg)}`, '_blank');
     setSent(true);
@@ -355,13 +377,16 @@ function Contact() {
           <>
               <div className="form-eyebrow">— SOLICITA UNA COTIZACIÓN</div>
               <div className="field">
-                <label>Nombre completo</label>
-                <input type="text" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="¿Cómo te llamas?" />
+                <label>Nombre completo <span className="req">*</span></label>
+                <input type="text" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} onBlur={() => touch('name')} placeholder="¿Cómo te llamas?" />
               </div>
               <div className="field-row">
                 <div className="field">
-                  <label>Email</label>
-                  <input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder="tu@email.com" />
+                  <label>Email <span className="req">*</span></label>
+                  <input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} onBlur={() => touch('email')} placeholder="tu@email.com" />
+                  {(touched.email || attempted) && form.email.trim() && !emailValid &&
+                  <span className="field-error">Ingresa un email válido.</span>
+                  }
                 </div>
                 <div className="field">
                   <label>Empresa (opcional)</label>
@@ -389,9 +414,12 @@ function Contact() {
                 </div>
               </div>
               <div className="field">
-                <label>Mensaje</label>
-                <textarea value={form.mensaje} onChange={(e) => setForm({ ...form, mensaje: e.target.value })} placeholder="Cuéntanos cómo trabajas, qué necesitas, cuándo lo necesitas..." />
+                <label>Mensaje <span className="req">*</span></label>
+                <textarea value={form.mensaje} onChange={(e) => setForm({ ...form, mensaje: e.target.value })} onBlur={() => touch('mensaje')} placeholder="Cuéntanos cómo trabajas, qué necesitas, cuándo lo necesitas..." />
               </div>
+              {showHint &&
+              <div className="form-hint">Falta: {missing.join(', ')}.</div>
+              }
               <button type="submit" className="submit-btn" disabled={!valid}>
                 Enviar por WhatsApp →
               </button>
@@ -419,11 +447,13 @@ function Footer() {
           </ul>
         </div>
         <div className="footer-col">
-          <h4>Categorías</h4>
+          <h4>Líneas</h4>
           <ul>
-            <li><a href="#productos">Laptops</a></li>
-            <li><a href="#productos">Monitores</a></li>
-            <li><a href="#productos">Periféricos</a></li>
+            <li><a href="?linea=essential#productos">Essential</a></li>
+            <li><a href="?linea=performance#productos">Performance</a></li>
+            <li><a href="?linea=gamer#productos">Gamer</a></li>
+            <li><a href="?linea=designer#productos">Designer</a></li>
+            <li><a href="?linea=programmer#productos">Programmer</a></li>
           </ul>
         </div>
         <div className="footer-col">

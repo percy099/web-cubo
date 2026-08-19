@@ -174,6 +174,11 @@ function Productos() {
   const [detailId, setDetailId] = useStateP(null);
 
   useEffectP(() => {
+    const wanted = new URLSearchParams(window.location.search).get('linea');
+    if (wanted && LINEAS[wanted]) setActiveLinea(wanted);
+  }, []);
+
+  useEffectP(() => {
     document.body.style.overflow = detailId ? 'hidden' : '';
     if (!detailId) return;
     const onKey = (e) => { if (e.key === 'Escape') setDetailId(null); };
@@ -195,6 +200,7 @@ function Productos() {
   };
 
   const activeItems = PRODUCTS.filter((p) => p.lineaKey === activeLinea && matches(p));
+  const totalMatches = PRODUCTS.filter(matches).length;
 
   const detail = detailId ? PRODUCTS.find((p) => p.id === detailId) : null;
   const related = detail ? PRODUCTS.filter((p) => p.lineaKey === detail.lineaKey && p.id !== detail.id).slice(0, 3) : [];
@@ -244,7 +250,10 @@ function Productos() {
         <LineaShelf lineaKey={activeLinea} items={activeItems} onOpen={setDetailId} />
         {activeItems.length === 0 &&
         <div className="products-empty">
-          <div>Ningún producto de {LINEAS[activeLinea].name} coincide con tu búsqueda.</div>
+          {totalMatches === 0 ?
+          <div>Ningún producto coincide con tu búsqueda en ninguna línea.</div> :
+          <div>Ningún producto de {LINEAS[activeLinea].name} coincide con tu búsqueda. Prueba con otra línea o ajusta los filtros.</div>
+          }
           <button className="products-reset" onClick={resetFilters}>Limpiar filtros</button>
         </div>
         }
