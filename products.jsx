@@ -149,11 +149,7 @@ function LineaShelf({ lineaKey, items, onOpen }) {
   return (
     <div className="shelf">
       <div className="shelf-head">
-        <div className="shelf-head-text">
-          <span className="shelf-dot"></span>
-          <h3>{l.name}</h3>
-          <p>{l.desc}</p>
-        </div>
+        <p className="shelf-desc">{l.desc}</p>
         <span className="shelf-count mono">{items.length} {items.length === 1 ? 'equipo' : 'equipos'}</span>
       </div>
       <div className="shelf-track-wrap">
@@ -174,6 +170,7 @@ function LineaShelf({ lineaKey, items, onOpen }) {
 function Productos() {
   const [query, setQuery] = useStateP('');
   const [cats, setCats] = useStateP({ laptops: true, monitores: true, accesorios: true, docks: true });
+  const [activeLinea, setActiveLinea] = useStateP(Object.keys(LINEAS)[0]);
   const [detailId, setDetailId] = useStateP(null);
 
   useEffectP(() => {
@@ -197,10 +194,7 @@ function Productos() {
     return true;
   };
 
-  const shelves = Object.keys(LINEAS).map((key) => ({
-    key, items: PRODUCTS.filter((p) => p.lineaKey === key && matches(p))
-  }));
-  const totalVisible = shelves.reduce((sum, s) => sum + s.items.length, 0);
+  const activeItems = PRODUCTS.filter((p) => p.lineaKey === activeLinea && matches(p));
 
   const detail = detailId ? PRODUCTS.find((p) => p.id === detailId) : null;
   const related = detail ? PRODUCTS.filter((p) => p.lineaKey === detail.lineaKey && p.id !== detail.id).slice(0, 3) : [];
@@ -212,7 +206,18 @@ function Productos() {
       <div className="section-eyebrow reveal">CATÁLOGO / {PRODUCTS.length} PRODUCTOS</div>
       <div className="products-head reveal">
         <h2>Equipos elegidos, <em>no acumulados.</em></h2>
-        <p>Cinco líneas, cada una pensada para una forma distinta de trabajar. Explora la tuya.</p>
+        <p>Cinco líneas, cada una pensada para una forma distinta de trabajar. Elige la tuya.</p>
+      </div>
+
+      <div className="linea-tabs reveal">
+        {Object.entries(LINEAS).map(([key, l]) => (
+          <button
+            key={key}
+            className={`linea-tab ${activeLinea === key ? 'active' : ''}`}
+            onClick={() => setActiveLinea(key)}>
+            {l.name}
+          </button>
+        ))}
       </div>
 
       <div className="products-toolbar reveal">
@@ -234,15 +239,14 @@ function Productos() {
       </div>
 
       <div className="shelves reveal">
-        {shelves.map((s) => <LineaShelf key={s.key} lineaKey={s.key} items={s.items} onOpen={setDetailId} />)}
+        <LineaShelf lineaKey={activeLinea} items={activeItems} onOpen={setDetailId} />
+        {activeItems.length === 0 &&
+        <div className="products-empty">
+          <div>Ningún producto de {LINEAS[activeLinea].name} coincide con tu búsqueda.</div>
+          <button className="products-reset" onClick={resetFilters}>Limpiar filtros</button>
+        </div>
+        }
       </div>
-
-      {totalVisible === 0 &&
-      <div className="products-empty">
-        <div>Ningún producto coincide con tu búsqueda.</div>
-        <button className="products-reset" onClick={resetFilters}>Limpiar filtros</button>
-      </div>
-      }
 
       {detail &&
       <div className="detail-overlay" onClick={() => setDetailId(null)}>
