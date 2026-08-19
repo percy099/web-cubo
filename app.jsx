@@ -46,8 +46,9 @@ function Nav() {
         <span>CUBO</span>
       </a>
       <ul>
-        <li style={{ fontSize: "16px" }}><a href="#quiz" onClick={close}>Encuentra tu equipo</a></li>
+        <li style={{ fontSize: "16px" }}><a href="#quiz" onClick={close}>Arriba Alianza</a></li>
         <li style={{ fontSize: "16px" }}><a href="#soluciones" onClick={close}>Soluciones</a></li>
+        <li style={{ fontSize: "16px" }}><a href="#productos" onClick={close}>Productos</a></li>
         <li style={{ fontSize: "16px" }}><a href="#equipo" onClick={close}>Equipo</a></li>
       </ul>
       <a className="cta" href="https://wa.me/51920768860?text=Hola%20solicito%20informaci%C3%B3n" target="_blank" rel="noopener" onClick={close}>
@@ -411,17 +412,18 @@ function Footer() {
           <h4>Navegación</h4>
           <ul>
             <li><a href="#pilares">Pilares</a></li>
-            <li><a href="#quiz">Encuentra tu equipo</a></li>
+            <li><a href="#quiz">Arriba Alianza</a></li>
             <li><a href="#soluciones">Soluciones</a></li>
+            <li><a href="#productos">Productos</a></li>
             <li><a href="#equipo">Equipo</a></li>
           </ul>
         </div>
         <div className="footer-col">
           <h4>Categorías</h4>
           <ul>
-            <li><a href="#soluciones">Laptops</a></li>
-            <li><a href="#soluciones">Monitores</a></li>
-            <li><a href="#soluciones">Periféricos</a></li>
+            <li><a href="#productos">Laptops</a></li>
+            <li><a href="#productos">Monitores</a></li>
+            <li><a href="#productos">Periféricos</a></li>
           </ul>
         </div>
         <div className="footer-col">
@@ -447,6 +449,11 @@ function Footer() {
 
 function App() {
   useReveal();
+  useEffectA(() => {
+    if (!window.location.hash) return;
+    const el = document.querySelector(window.location.hash);
+    if (el) el.scrollIntoView();
+  }, []);
   return (
     <>
       <Nav />
@@ -456,6 +463,7 @@ function App() {
       <Marquee />
       <Manifesto />
       <Solutions />
+      <Productos />
       <Lenovo />
       <Team />
       <Contact />
