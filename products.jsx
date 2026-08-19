@@ -1,5 +1,5 @@
 /* CUBO — Catálogo de productos */
-const { useState: useStateP, useEffect: useEffectP } = React;
+const { useState: useStateP, useEffect: useEffectP, useRef: useRefP } = React;
 
 const LINEAS = {
   essential: { name: 'Essential', desc: 'Lo indispensable, bien hecho.' },
@@ -90,13 +90,90 @@ function ProductIcon({ catKey }) {
     </svg>);
 }
 
+function useDragScroll() {
+  const ref = useRefP(null);
+  const drag = useRefP({ down: false, moved: false, startX: 0, scrollLeft: 0 });
+
+  const onMouseDown = (e) => {
+    const el = ref.current;
+    drag.current = { down: true, moved: false, startX: e.pageX - el.offsetLeft, scrollLeft: el.scrollLeft };
+    el.classList.add('dragging');
+  };
+  const stop = () => { drag.current.down = false; ref.current && ref.current.classList.remove('dragging'); };
+  const onMouseMove = (e) => {
+    if (!drag.current.down) return;
+    e.preventDefault();
+    const el = ref.current;
+    const x = e.pageX - el.offsetLeft;
+    const walk = x - drag.current.startX;
+    if (Math.abs(walk) > 5) drag.current.moved = true;
+    el.scrollLeft = drag.current.scrollLeft - walk;
+  };
+  const onClickCapture = (e) => {
+    if (drag.current.moved) { e.preventDefault(); e.stopPropagation(); }
+  };
+
+  return { ref, onMouseDown, onMouseMove, onMouseUp: stop, onMouseLeave: stop, onClickCapture };
+}
+
+function ProductCard({ p, onOpen }) {
+  return (
+    <div className="shelf-card" onClick={() => onOpen(p.id)}>
+      <div className="product-media">
+        <span className="product-cat-label mono">{CATEGORIAS[p.catKey]}</span>
+        {p.badge && <span className="product-badge">{p.badge}</span>}
+        <ProductIcon catKey={p.catKey} />
+      </div>
+      <div className="product-body">
+        <div className="product-brand mono">{MARCAS[p.marcaKey]}</div>
+        <div className="product-name">{p.nombre}</div>
+        <div className="product-desc">{p.desc}</div>
+        <div className="product-specs">
+          {p.specs.map((s) => <span className="spec-chip" key={s}>{s}</span>)}
+        </div>
+        <div className="product-footer">
+          <div>
+            <div className="product-price-label mono">Desde</div>
+            <div className="product-price">S/ {p.precio.toLocaleString('es-PE')}</div>
+          </div>
+          <span className="product-cta">Ver →</span>
+        </div>
+      </div>
+    </div>);
+}
+
+function LineaShelf({ lineaKey, items, onOpen }) {
+  const l = LINEAS[lineaKey];
+  const drag = useDragScroll();
+  if (items.length === 0) return null;
+  return (
+    <div className="shelf">
+      <div className="shelf-head">
+        <div className="shelf-head-text">
+          <span className="shelf-dot"></span>
+          <h3>{l.name}</h3>
+          <p>{l.desc}</p>
+        </div>
+        <span className="shelf-count mono">{items.length} {items.length === 1 ? 'equipo' : 'equipos'}</span>
+      </div>
+      <div className="shelf-track-wrap">
+        <div
+          className="shelf-track"
+          ref={drag.ref}
+          onMouseDown={drag.onMouseDown}
+          onMouseMove={drag.onMouseMove}
+          onMouseUp={drag.onMouseUp}
+          onMouseLeave={drag.onMouseLeave}
+          onClickCapture={drag.onClickCapture}>
+          {items.map((p) => <ProductCard key={p.id} p={p} onOpen={onOpen} />)}
+        </div>
+      </div>
+    </div>);
+}
+
 function Productos() {
   const [query, setQuery] = useStateP('');
-  const [sort, setSort] = useStateP('relevancia');
-  const [linea, setLinea] = useStateP(null);
-  const [priceMax, setPriceMax] = useStateP(16000);
   const [cats, setCats] = useStateP({ laptops: true, monitores: true, accesorios: true, docks: true });
-  const [marcas, setMarcas] = useStateP({ lenovo: true, dell: true, logitech: true, jabra: true });
   const [detailId, setDetailId] = useStateP(null);
 
   useEffectP(() => {
@@ -108,29 +185,22 @@ function Productos() {
   }, [detailId]);
 
   const toggleCat = (k) => setCats((s) => ({ ...s, [k]: !s[k] }));
-  const toggleMarca = (k) => setMarcas((s) => ({ ...s, [k]: !s[k] }));
   const resetFilters = () => {
-    setQuery(''); setLinea(null); setPriceMax(16000);
+    setQuery('');
     setCats({ laptops: true, monitores: true, accesorios: true, docks: true });
-    setMarcas({ lenovo: true, dell: true, logitech: true, jabra: true });
   };
 
   const q = query.trim().toLowerCase();
-  let filtered = PRODUCTS.filter((p) => {
+  const matches = (p) => {
     if (!cats[p.catKey]) return false;
-    if (!marcas[p.marcaKey]) return false;
-    if (p.precio > priceMax) return false;
-    if (linea && p.lineaKey !== linea) return false;
     if (q && !`${p.nombre} ${MARCAS[p.marcaKey]} ${p.specs.join(' ')}`.toLowerCase().includes(q)) return false;
     return true;
-  });
-  if (sort === 'precio-asc') filtered = [...filtered].sort((a, b) => a.precio - b.precio);
-  if (sort === 'precio-desc') filtered = [...filtered].sort((a, b) => b.precio - a.precio);
-  if (sort === 'nombre') filtered = [...filtered].sort((a, b) => a.nombre.localeCompare(b.nombre));
+  };
 
-  const catCount = (k) => PRODUCTS.filter((p) => p.catKey === k).length;
-  const marcaCount = (k) => PRODUCTS.filter((p) => p.marcaKey === k).length;
-  const lineaCount = (k) => PRODUCTS.filter((p) => p.lineaKey === k).length;
+  const shelves = Object.keys(LINEAS).map((key) => ({
+    key, items: PRODUCTS.filter((p) => p.lineaKey === key && matches(p))
+  }));
+  const totalVisible = shelves.reduce((sum, s) => sum + s.items.length, 0);
 
   const detail = detailId ? PRODUCTS.find((p) => p.id === detailId) : null;
   const related = detail ? PRODUCTS.filter((p) => p.lineaKey === detail.lineaKey && p.id !== detail.id).slice(0, 3) : [];
@@ -142,19 +212,7 @@ function Productos() {
       <div className="section-eyebrow reveal">CATÁLOGO / {PRODUCTS.length} PRODUCTOS</div>
       <div className="products-head reveal">
         <h2>Equipos elegidos, <em>no acumulados.</em></h2>
-        <p>Menos opciones, mejores decisiones. Cada equipo aquí pasó por un filtro antes de llegar a ti.</p>
-      </div>
-
-      <div className="products-lineas reveal">
-        {Object.entries(LINEAS).map(([key, l]) => (
-          <button
-            key={key}
-            className={`linea-chip ${linea === key ? 'active' : ''}`}
-            onClick={() => setLinea(linea === key ? null : key)}>
-            <span className="linea-chip-name">{l.name}</span>
-            <span className="linea-chip-count mono">{lineaCount(key)}</span>
-          </button>
-        ))}
+        <p>Cinco líneas, cada una pensada para una forma distinta de trabajar. Explora la tuya.</p>
       </div>
 
       <div className="products-toolbar reveal">
@@ -162,87 +220,29 @@ function Productos() {
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg>
           <input type="text" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Buscar por modelo, procesador, marca…" />
         </div>
-        <select className="products-sort" value={sort} onChange={(e) => setSort(e.target.value)}>
-          <option value="relevancia">Ordenar: Relevancia</option>
-          <option value="precio-asc">Precio: menor a mayor</option>
-          <option value="precio-desc">Precio: mayor a menor</option>
-          <option value="nombre">Nombre A–Z</option>
-        </select>
-      </div>
-
-      <div className="products-layout reveal">
-        <aside className="products-filters">
-          <div className="products-filters-title mono">Filtros</div>
-
-          <div className="filter-group">
-            <div className="filter-group-title">Categoría</div>
-            {Object.entries(CATEGORIAS).map(([key, name]) => (
-              <label className="filter-row" key={key}>
-                <input type="checkbox" checked={cats[key]} onChange={() => toggleCat(key)} />
-                <span className="filter-row-name">{name}</span>
-                <span className="filter-row-count mono">{catCount(key)}</span>
-              </label>
-            ))}
-          </div>
-
-          <div className="filter-group">
-            <div className="filter-group-title">Marca</div>
-            {Object.entries(MARCAS).map(([key, name]) => (
-              <label className="filter-row" key={key}>
-                <input type="checkbox" checked={marcas[key]} onChange={() => toggleMarca(key)} />
-                <span className="filter-row-name">{name}</span>
-                <span className="filter-row-count mono">{marcaCount(key)}</span>
-              </label>
-            ))}
-          </div>
-
-          <div className="filter-group">
-            <div className="filter-group-title">Precio máximo</div>
-            <div className="price-range-value mono">S/ {priceMax.toLocaleString('es-PE')}</div>
-            <input type="range" min="0" max="16000" step="500" value={priceMax} onChange={(e) => setPriceMax(parseInt(e.target.value, 10))} />
-          </div>
-
-          <button className="reset-filters-btn" onClick={resetFilters}>Limpiar filtros</button>
-        </aside>
-
-        <div className="products-results">
-          <div className="products-count mono">Mostrando {filtered.length} de {PRODUCTS.length}</div>
-
-          {filtered.length > 0 ?
-          <div className="products-grid">
-            {filtered.map((p) => (
-              <div className="product-card" key={p.id} onClick={() => setDetailId(p.id)}>
-                <div className="product-media">
-                  <span className="product-cat-label mono">{CATEGORIAS[p.catKey]}</span>
-                  {p.badge && <span className="product-badge">{p.badge}</span>}
-                  <ProductIcon catKey={p.catKey} />
-                  <span className="product-linea-label mono">CUBO / {LINEAS[p.lineaKey].name}</span>
-                </div>
-                <div className="product-body">
-                  <div className="product-brand mono">{MARCAS[p.marcaKey]}</div>
-                  <div className="product-name">{p.nombre}</div>
-                  <div className="product-desc">{p.desc}</div>
-                  <div className="product-specs">
-                    {p.specs.map((s) => <span className="spec-chip" key={s}>{s}</span>)}
-                  </div>
-                  <div className="product-footer">
-                    <div>
-                      <div className="product-price-label mono">Desde</div>
-                      <div className="product-price">S/ {p.precio.toLocaleString('es-PE')}</div>
-                    </div>
-                    <span className="product-cta">Ver →</span>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div> :
-          <div className="products-empty">
-            <div>Ningún producto coincide con tus filtros.</div>
-            <button className="reset-filters-btn" onClick={resetFilters}>Limpiar filtros</button>
-          </div>
-          }
+        <div className="products-cats">
+          {Object.entries(CATEGORIAS).map(([key, name]) => (
+            <button
+              key={key}
+              className={`cat-chip ${cats[key] ? 'active' : ''}`}
+              onClick={() => toggleCat(key)}>
+              {name}
+            </button>
+          ))}
         </div>
+        <button className="products-reset" onClick={resetFilters}>Limpiar</button>
       </div>
+
+      <div className="shelves reveal">
+        {shelves.map((s) => <LineaShelf key={s.key} lineaKey={s.key} items={s.items} onOpen={setDetailId} />)}
+      </div>
+
+      {totalVisible === 0 &&
+      <div className="products-empty">
+        <div>Ningún producto coincide con tu búsqueda.</div>
+        <button className="products-reset" onClick={resetFilters}>Limpiar filtros</button>
+      </div>
+      }
 
       {detail &&
       <div className="detail-overlay" onClick={() => setDetailId(null)}>
