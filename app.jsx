@@ -458,12 +458,12 @@ function App() {
     <>
       <Nav />
       <Hero />
+      <Productos />
       <Philosophy />
       <QuizSection />
       <Marquee />
       <Manifesto />
       <Solutions />
-      <Productos />
       <Lenovo />
       <Team />
       <Contact />
