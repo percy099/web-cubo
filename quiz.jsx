@@ -41,50 +41,7 @@ const QUIZ_STEPS = [
 }];
 
 
-const PROFILES = {
-  essential: {
-    name: 'Essential',
-    tag: 'Trabajo diario',
-    desc: 'Para oficina, navegación y productividad. Equipos livianos, eficientes y con la durabilidad que necesitas.',
-    price: 'S/. 2,200 — S/. 3,200',
-    use: 'Oficina · Navegación',
-    pow: 'Eficiencia'
-  },
-  performance: {
-    name: 'Performance',
-    tag: 'Multitarea constante',
-    desc: 'Velocidad de procesamiento para quien mantiene 20 pestañas, 4 apps y video llamadas en paralelo.',
-    price: 'S/. 3,200 — S/. 4,800',
-    use: 'Multitarea · Productividad',
-    pow: 'Velocidad'
-  },
-  gamer: {
-    name: 'Gamer',
-    tag: 'Gráficos ultrarrealistas',
-    desc: 'Potencia gráfica seria para gaming exigente. Frames, refresh y respuesta para no dejar que nada te frene.',
-    price: 'S/. 3,600 — S/. 8,500',
-    use: 'Gaming · 3D',
-    pow: 'GPU dedicada'
-  },
-  designer: {
-    name: 'Designer',
-    tag: 'Diseño visual y contenido',
-    desc: 'Color preciso, GPU para render y memoria para proyectos pesados de imagen, video y motion.',
-    price: 'S/. 3,600 — S/. 8,500',
-    use: 'Diseño · Video',
-    pow: 'Color + GPU'
-  },
-  programmer: {
-    name: 'Programmer',
-    tag: 'Desarrollo y compilación',
-    desc: 'Núcleos, RAM y velocidad de disco para builds rápidos, contenedores y entornos de desarrollo cómodos.',
-    price: 'S/. 3,500 — S/. 8,500',
-    use: 'Dev · Compilación',
-    pow: 'CPU + RAM'
-  }
-};
-
-function Quiz() {
+function Quiz({ onSelectLinea }) {
   const [step, setStep] = useStateQ(0);
   const [answers, setAnswers] = useStateQ({});
   const [done, setDone] = useStateQ(false);
@@ -113,7 +70,7 @@ function Quiz() {
     let best = 'performance';
     let max = -1;
     Object.entries(scores).forEach(([k, v]) => {if (v > max) {max = v;best = k;}});
-    return { key: best, ...PROFILES[best] };
+    return { key: best, ...LINEAS[best], price: lineaPriceRange(best) };
   };
 
   const reset = () => {setStep(0);setAnswers({});setDone(false);};
@@ -176,7 +133,7 @@ function Quiz() {
             </div>
           </> :
 
-        <div className="quiz-result">
+        <div className="quiz-result" style={{ '--linea-accent': profile.accent }}>
             <span className="badge">● TU PERFIL</span>
             <h3>CUBO <em>{profile.name}</em></h3>
             <p className="desc">{profile.desc}</p>
@@ -195,7 +152,7 @@ function Quiz() {
               </div>
             </div>
             <div className="actions">
-              <a className="btn btn-primary" href={`?linea=${profile.key}#productos`}>
+              <a className="btn btn-primary" href="#productos" onClick={() => onSelectLinea && onSelectLinea(profile.key)}>
                 Ver equipos {profile.name} →
               </a>
               <a className="btn btn-ghost" href={waHref} target="_blank" rel="noopener">

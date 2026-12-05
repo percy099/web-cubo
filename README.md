@@ -4,13 +4,12 @@ Landing page de [CUBO](https://wa.me/51920768860), distribuidor oficial de Lenov
 
 ## Secciones
 
-1. **Hero** — titular y cubo isométrico animado.
+1. **Hero** — titular, lede y selector de audiencia (Personal / Business).
 2. **Quiz** — 4 preguntas que recomiendan uno de 5 perfiles de laptop (Essential, Performance, Gamer, Designer, Programmer).
-3. **Pilares** — Desarrollo, Función, Innovación.
-4. **Soluciones** — Personal (B2C) vs Business (B2B), con perfiles filtrados por audiencia.
-5. **Lenovo** — bloque de distribuidor oficial.
-6. **Equipo** — las 6 personas detrás de CUBO.
-7. **Contacto** — formulario que abre WhatsApp pre-llenado.
+3. **Soluciones** — Personal (B2C) vs Business (B2B), con perfiles filtrados por audiencia.
+4. **Lenovo** — bloque de distribuidor oficial.
+5. **Equipo** — las 6 personas detrás de CUBO.
+6. **Contacto** — formulario que abre WhatsApp pre-llenado.
 
 ## Stack
 
@@ -49,7 +48,7 @@ Luego abre <http://localhost:8000/>.
 ├── index.html        # Entrada — carga React/Babel y los .jsx
 ├── app.jsx           # Composición de la página + Quiz/Soluciones/Equipo/Contacto
 ├── quiz.jsx          # Lógica y datos del quiz de perfiles
-├── cube.jsx          # Logo (CuboMark) y hero animado (HeroCube)
+├── cube.jsx          # Logo (CuboMark)
 ├── styles.css        # Estilos globales
 └── assets/           # Logos e imágenes del equipo
     ├── cubo-isotype.png
@@ -62,10 +61,11 @@ Luego abre <http://localhost:8000/>.
 
 | Quieres cambiar… | Archivo |
 |---|---|
-| Titular / lede / pilares / CTAs | `app.jsx` |
+| Titular / lede / CTAs | `app.jsx` |
 | Preguntas o perfiles del quiz | `quiz.jsx` |
 | Lista del equipo | `app.jsx` (constante `TEAM`) |
-| Precios / descripciones de perfiles | `quiz.jsx` (`PROFILES`) **y** `app.jsx` (`PROFILES_LIST`) — mantenerlos sincronizados |
+| Líneas / perfiles (nombre, descripción, precio, audiencias) | `products.jsx` (constante `LINEAS`) — única fuente, la usan Productos, Quiz y Soluciones |
+| Precio de cada línea | Se calcula solo, desde las laptops de `PRODUCTS` en `products.jsx` (`lineaPriceRange`) — no se edita a mano |
 | Número de WhatsApp / email / horario | `app.jsx` (busca `wa.me/51920768860` y `hola@cubo.pe`) |
 | Colores / tipografía / espaciados | `styles.css` (paleta en `:root` al inicio) |
 

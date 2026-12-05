@@ -1,21 +1,6 @@
 /* CUBO — Main App: sections compose into landing */
 const { useState: useStateA, useEffect: useEffectA, useRef: useRefA } = React;
 
-const MANIFESTO = [
-{ num: '01', t: <>Desarrollo</>, d: 'Cada equipo es un punto de partida para construir mejor. Lo que vendemos potencia lo que tú creas.' },
-{ num: '02', t: <>Función</>, d: 'Sin opciones de sobra. Sin specs irrelevantes. Cada componente está pensado para un uso real, no para un catálogo.' },
-{ num: '03', t: <>Innovación</>, d: 'Innovar no es agregar features: es eliminar fricción. Te entregamos la decisión correcta, no diez similares.' }];
-
-
-
-const PROFILES_LIST = [
-{ name: 'Essential', desc: 'Trabajo diario. Oficina, navegación.', price: 'S/. 2,200 — 3,200', audiences: ['personal', 'business'] },
-{ name: 'Performance', desc: 'Multitarea constante. Velocidad de procesamiento.', price: 'S/. 3,200 — 4,800', audiences: ['personal', 'business'] },
-{ name: 'Gamer', desc: 'Gráficos ultrarrealistas. Potencia gráfica seria.', price: 'S/. 3,600 — 8,500', audiences: ['personal'] },
-{ name: 'Designer', desc: 'Diseño visual y contenido. Color preciso, GPU pro.', price: 'S/. 3,600 — 8,500', audiences: ['personal', 'business'] },
-{ name: 'Programmer', desc: 'Desarrollo, compilación, trabajo técnico.', price: 'S/. 3,500 — 8,500', audiences: ['personal', 'business'] }];
-
-
 const TEAM = [
 { name: 'Luis Fernando Piñon', role: 'Head of Strategy',       bio: 'Define la visión y la dirección a largo plazo de CUBO.',     initials: 'LP', photo: 'assets/team/luis-fernando.jpeg' },
 { name: 'Patricia Esparza',     role: 'Growth & Content',       bio: 'Voz, narrativa y comunidad alrededor de la marca.',            initials: 'PE', photo: 'assets/team/patricia-esparza.jpeg' },
@@ -42,7 +27,7 @@ function Nav() {
   const close = () => setOpen(false);
 
   useEffectA(() => {
-    const ids = ['quiz', 'soluciones', 'productos', 'equipo'];
+    const ids = ['quiz', 'soluciones', 'productos', 'equipo', 'contacto'];
     const els = ids.map((id) => document.getElementById(id)).filter(Boolean);
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => { if (e.isIntersecting) setActive(e.target.id); });
@@ -58,13 +43,16 @@ function Nav() {
         <span>CUBO</span>
       </a>
       <ul>
-        <li style={{ fontSize: "16px" }}><a href="#quiz" className={active === 'quiz' ? 'is-active' : ''} onClick={close}>Arriba Alianza</a></li>
-        <li style={{ fontSize: "16px" }}><a href="#soluciones" className={active === 'soluciones' ? 'is-active' : ''} onClick={close}>Soluciones</a></li>
         <li style={{ fontSize: "16px" }}><a href="#productos" className={active === 'productos' ? 'is-active' : ''} onClick={close}>Productos</a></li>
+        <li style={{ fontSize: "16px" }}><a href="#quiz" className={active === 'quiz' ? 'is-active' : ''} onClick={close}>Encuentra tu equipo</a></li>
+        <li style={{ fontSize: "16px" }}><a href="#soluciones" className={active === 'soluciones' ? 'is-active' : ''} onClick={close}>Soluciones</a></li>
         <li style={{ fontSize: "16px" }}><a href="#equipo" className={active === 'equipo' ? 'is-active' : ''} onClick={close}>Equipo</a></li>
+        <li style={{ fontSize: "16px" }}><a href="#contacto" className={active === 'contacto' ? 'is-active' : ''} onClick={close}>Contacto</a></li>
       </ul>
       <a className="cta" href="https://wa.me/51920768860?text=Hola%20solicito%20informaci%C3%B3n" target="_blank" rel="noopener" onClick={close}>
-        <span className="dot"></span>
+        <svg className="cta-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12.05 21.785h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.208c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.002 5.45-4.437 9.833-9.885 9.833zm8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z" />
+        </svg>
         <span className="cta-label">WhatsApp</span>
       </a>
       <button className="nav-toggle" aria-label="Menú" aria-expanded={open} onClick={() => setOpen(!open)}>
@@ -74,64 +62,265 @@ function Nav() {
 
 }
 
+function HeroField() {
+  const canvasRef = useRefA(null);
+
+  useEffectA(() => {
+    const canvas = canvasRef.current;
+    const section = canvas && canvas.closest('.hero');
+    if (!canvas || !section) return;
+
+    const ctx = canvas.getContext('2d');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    const CUBE_R = 40;
+    const CUBE_RADIUS = 110;
+    const BASE_ALPHA = 0.05;
+    const ACTIVE_ALPHA = 0.6;
+    const EDGE_FADE_ZONE = 0.13;
+    const EDGE_FADE_ZONE_Y = 0.3;
+    const DARK = [10, 10, 10];
+    const GOLD = [138, 110, 58];
+    const ISO_SCALE = 3.2; // isotype PNG's own hex glyph vs its canvas bounds, measured
+
+    let width = 0, height = 0, slots = [], raf = null, active = false;
+    const mouse = { x: 0, y: 0, active: false };
+    let userSpot = { x: 0, y: 0, alpha: 0 };
+
+    function downsampleToward(src, targetSize) {
+      let cur = src, curSize = cur.width;
+      while (curSize / 2 >= targetSize) {
+        const half = curSize / 2;
+        const next = document.createElement('canvas');
+        next.width = half; next.height = half;
+        const nctx = next.getContext('2d');
+        nctx.imageSmoothingEnabled = true;
+        nctx.imageSmoothingQuality = 'high';
+        nctx.drawImage(cur, 0, 0, half, half);
+        cur = next; curSize = half;
+      }
+      return cur;
+    }
+
+    let isoTinted = null;
+    const isoImg = new Image();
+    isoImg.onload = () => {
+      const off = document.createElement('canvas');
+      off.width = isoImg.naturalWidth;
+      off.height = isoImg.naturalHeight;
+      const octx = off.getContext('2d');
+      octx.drawImage(isoImg, 0, 0);
+      octx.globalCompositeOperation = 'source-in';
+      octx.fillStyle = `rgb(${GOLD[0]}, ${GOLD[1]}, ${GOLD[2]})`;
+      octx.fillRect(0, 0, off.width, off.height);
+      // Downscaling a 2000px source straight to ~128px in one drawImage call
+      // aliases badly (single-step bilinear over a 15x reduction). Pre-shrink
+      // it in halving steps once, so per-frame draws blit an already-sharp bitmap.
+      isoTinted = downsampleToward(off, CUBE_R * ISO_SCALE * 2);
+    };
+    isoImg.src = 'assets/cubo-isotype.png';
+
+    function edgeFade1D(pos, size, zoneFrac) {
+      const zone = size * zoneFrac;
+      let t = 1;
+      if (pos < zone) t = pos / zone;
+      else if (pos > size - zone) t = (size - pos) / zone;
+      t = Math.max(0, Math.min(1, t));
+      return t * t * (3 - 2 * t);
+    }
+
+    function buildSlots() {
+      slots = [];
+      const wStep = Math.sqrt(3) * CUBE_R;
+      const hStep = 1.5 * CUBE_R;
+      const rows = Math.ceil(height / hStep) + 2;
+      const cols = Math.ceil(width / wStep) + 2;
+      for (let row = -1; row < rows; row++) {
+        const parity = ((row % 2) + 2) % 2;
+        const xOffset = parity ? wStep / 2 : 0;
+        for (let col = -1; col < cols; col++) {
+          const x = col * wStep + xOffset;
+          const y = row * hStep;
+          const fade = edgeFade1D(x, width, EDGE_FADE_ZONE) * edgeFade1D(y, height, EDGE_FADE_ZONE_Y);
+          slots.push({ x, y, glow: 0, isoT: 0, edgeFade: fade });
+        }
+      }
+    }
+
+    function hexVerts(cx, cy, r) {
+      const v = (deg) => {
+        const a = (deg * Math.PI) / 180;
+        return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+      };
+      return [v(-90), v(-30), v(30), v(90), v(150), v(210)];
+    }
+
+    function pointInHex(px, py, cx, cy, r) {
+      const dx = px - cx, dy = py - cy;
+      if (dx * dx + dy * dy > r * r) return false;
+      const poly = hexVerts(cx, cy, r);
+      let inside = false;
+      for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+        const [xi, yi] = poly[i], [xj, yj] = poly[j];
+        const intersect = (yi > py) !== (yj > py) && px < ((xj - xi) * (py - yi)) / (yj - yi) + xi;
+        if (intersect) inside = !inside;
+      }
+      return inside;
+    }
+
+    function drawIsoCube(cx, cy, r, alpha, color, lineWidth) {
+      const v = (deg) => {
+        const a = (deg * Math.PI) / 180;
+        return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+      };
+      const V1 = v(-90), V2 = v(-30), V3 = v(30), V4 = v(90), V5 = v(150), V6 = v(210);
+      ctx.strokeStyle = `rgba(${color[0] | 0}, ${color[1] | 0}, ${color[2] | 0}, ${alpha.toFixed(3)})`;
+      ctx.lineWidth = lineWidth;
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(V1[0], V1[1]);
+      ctx.lineTo(V2[0], V2[1]);
+      ctx.lineTo(V3[0], V3[1]);
+      ctx.lineTo(V4[0], V4[1]);
+      ctx.lineTo(V5[0], V5[1]);
+      ctx.lineTo(V6[0], V6[1]);
+      ctx.closePath();
+      ctx.moveTo(cx, cy); ctx.lineTo(V2[0], V2[1]);
+      ctx.moveTo(cx, cy); ctx.lineTo(V6[0], V6[1]);
+      ctx.moveTo(cx, cy); ctx.lineTo(V4[0], V4[1]);
+      ctx.stroke();
+    }
+
+    function render() {
+      ctx.clearRect(0, 0, width, height);
+
+      if (reduceMotion) {
+        userSpot.x = mouse.x; userSpot.y = mouse.y; userSpot.alpha = mouse.active ? 1 : 0;
+      } else if (mouse.active) {
+        userSpot.x += (mouse.x - userSpot.x) * 0.14;
+        userSpot.y += (mouse.y - userSpot.y) * 0.14;
+        userSpot.alpha += (1 - userSpot.alpha) * 0.12;
+      } else {
+        userSpot.alpha += (0 - userSpot.alpha) * 0.08;
+      }
+
+      let hoverSlot = null;
+      if (mouse.active) {
+        for (const s of slots) {
+          if (pointInHex(mouse.x, mouse.y, s.x, s.y, CUBE_R)) { hoverSlot = s; break; }
+        }
+      }
+
+      slots.forEach((slot) => {
+        let target = 0;
+        if (userSpot.alpha > 0.01) {
+          const dUser = Math.hypot(slot.x - userSpot.x, slot.y - userSpot.y);
+          if (dUser < CUBE_RADIUS) target = Math.max(target, (1 - dUser / CUBE_RADIUS) * userSpot.alpha);
+        }
+        slot.glow = reduceMotion ? target : slot.glow + (target - slot.glow) * 0.12;
+
+        const isoTarget = slot === hoverSlot ? 1 : 0;
+        slot.isoT = reduceMotion ? isoTarget : slot.isoT + (isoTarget - slot.isoT) * 0.18;
+
+        const alpha = (BASE_ALPHA + slot.glow * (ACTIVE_ALPHA - BASE_ALPHA)) * slot.edgeFade * (1 - slot.isoT);
+        if (alpha > 0.003) {
+          const color = [
+            DARK[0] + (GOLD[0] - DARK[0]) * slot.glow,
+            DARK[1] + (GOLD[1] - DARK[1]) * slot.glow,
+            DARK[2] + (GOLD[2] - DARK[2]) * slot.glow
+          ];
+          drawIsoCube(slot.x, slot.y, CUBE_R, alpha, color, 1.1 + slot.glow * 0.6);
+        }
+
+        if (isoTinted && slot.isoT > 0.01) {
+          const size = CUBE_R * ISO_SCALE;
+          ctx.save();
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = 'high';
+          ctx.globalAlpha = slot.isoT * slot.edgeFade;
+          ctx.drawImage(isoTinted, slot.x - size / 2, slot.y - size / 2, size, size);
+          ctx.restore();
+        }
+      });
+
+      if (!reduceMotion && active) raf = requestAnimationFrame(render);
+    }
+
+    function onMove(e) {
+      if (!active) return;
+      const rect = section.getBoundingClientRect();
+      mouse.x = e.clientX - rect.left;
+      mouse.y = e.clientY - rect.top;
+      mouse.active = true;
+      if (reduceMotion) render(0);
+    }
+
+    function onLeave() {
+      mouse.active = false;
+      if (reduceMotion) render(0);
+    }
+
+    function resize() {
+      const rect = section.getBoundingClientRect();
+      width = rect.width;
+      height = rect.height;
+      active = width >= 900;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (raf) { cancelAnimationFrame(raf); raf = null; }
+      if (!active) { ctx.clearRect(0, 0, width, height); return; }
+      buildSlots();
+      userSpot = { x: width / 2, y: height / 2, alpha: 0 };
+      if (reduceMotion) render(0);
+      else raf = requestAnimationFrame(render);
+    }
+
+    const ro = new ResizeObserver(resize);
+    ro.observe(section);
+    resize();
+    section.addEventListener('pointermove', onMove);
+    section.addEventListener('pointerleave', onLeave);
+
+    return () => {
+      ro.disconnect();
+      section.removeEventListener('pointermove', onMove);
+      section.removeEventListener('pointerleave', onLeave);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  return <canvas ref={canvasRef} className="hero-field" aria-hidden="true" />;
+}
+
 function Hero() {
   return (
     <section className="hero" id="top">
-      <div className="hero-left">
-        <h1>
+      <HeroField />
+
+      <div className="section-eyebrow reveal">CUBO / EQUIPAMIENTO TECNOLÓGICO</div>
+
+      <div className="hero-title-wrap">
+        <h1 className="hero-title">
           <span className="block">Piensa</span>
           <span className="block">en <span className="italic">forma.</span></span>
         </h1>
-        <p className="lede">
+        <p className="hero-lede reveal">
           Equipamiento tecnológico pensado, no improvisado. Cinco perfiles claros, hardware Lenovo certificado y la decisión correcta — no diez similares.
         </p>
-        <div className="hero-cluster">
-          <a className="btn btn-primary" href="#productos">
-            Ver equipos →
-          </a>
-          <a className="btn btn-ghost" href="https://wa.me/51920768860?text=Hola%20solicito%20informaci%C3%B3n" target="_blank" rel="noopener">
-            Hablar con un asesor
-          </a>
-        </div>
       </div>
-      <div className="hero-right">
-        <HeroCube />
-      </div>
-    </section>);
 
-}
-
-function Marquee() {
-  const phrases =
-  <>
-      <span>Desarrollo</span>
-      <span>Función</span>
-      <span>Innovación</span>
-      <span className="em">Piensa en forma.</span>
-    </>;
-
-  return (
-    <div className="marquee">
-      <div className="marquee-track">
-        <div className="marquee-half" aria-hidden="false">{phrases}</div>
-        <div className="marquee-half" aria-hidden="true">{phrases}</div>
-      </div>
-    </div>);
-
-}
-
-function Manifesto() {
-  return (
-    <section className="manifesto" id="pilares">
-      <div className="section-eyebrow reveal">PILARES</div>
-      <div className="manifesto-grid reveal">
-        {MANIFESTO.map((m) =>
-        <div className="manifesto-cell" key={m.num}>
-            <span className="num">— {m.num}</span>
-            <h3><em>{m.t}</em></h3>
-            <p>{m.d}</p>
-          </div>
-        )}
+      <div className="hero-cluster reveal">
+        <a className="btn btn-primary" href="#productos">
+          Ver equipos →
+        </a>
+        <a className="hero-cta-alt" href="https://wa.me/51920768860?text=Hola%20solicito%20informaci%C3%B3n" target="_blank" rel="noopener">
+          ¿Prefieres hablar con un asesor? <span>WhatsApp</span>
+        </a>
       </div>
     </section>);
 
@@ -142,8 +331,7 @@ function Philosophy() {
     <section className="philosophy philosophy-bridge">
       <div className="philosophy-bridge-inner reveal">
         <h2 className="bridge-headline">
-          ¿Viste las 5 líneas y aún<br />
-          no sabes <em>cuál es la tuya?</em>
+          ¿Viste las 5 líneas y aún no sabes <em>cuál es la tuya?</em>
         </h2>
         <a className="bridge-cta" href="#quiz">
           <span>Resuélvelo en 4 preguntas</span>
@@ -154,19 +342,18 @@ function Philosophy() {
 
 }
 
-function QuizSection() {
+function QuizSection({ onSelectLinea }) {
   return (
     <section className="quiz" id="quiz">
       <div className="section-eyebrow reveal">ENCUENTRA TU EQUIPO / 4 PREGUNTAS</div>
-      <div className="reveal"><Quiz /></div>
+      <div className="reveal"><Quiz onSelectLinea={onSelectLinea} /></div>
     </section>);
 
 }
 
-function Solutions() {
-  const [aud, setAud] = useStateA(null);
-  const isBiz = aud === 'business';
-  const visible = aud ? PROFILES_LIST.filter((p) => p.audiences.includes(aud)) : [];
+function Solutions({ audience, setAudience }) {
+  const countFor = (aud) => Object.values(LINEAS).filter((l) => l.audiences.includes(aud)).length;
+  const choose = (key) => setAudience(audience === key ? null : key);
 
   return (
     <section className="solutions" id="soluciones">
@@ -177,8 +364,8 @@ function Solutions() {
 
       <div className="solutions-grid reveal">
         <div
-          className={`solution-card sol-personal ${aud === 'personal' ? 'is-active' : ''}`}
-          onClick={() => setAud('personal')}>
+          className={`solution-card sol-personal ${audience === 'personal' ? 'is-active' : ''}`}
+          onClick={() => choose('personal')}>
           <span className="tag">— PERSONAL / B2C</span>
           <h3>Personal</h3>
           <p>Profesionales, creativos, gamers y desarrolladores. Te asesoramos para encontrar el equipo que coincide con tu uso real — desde tu primera laptop hasta una estación profesional.</p>
@@ -188,11 +375,11 @@ function Solutions() {
             <li>Garantía oficial Lenovo</li>
             <li>Setup completo: equipo + periféricos</li>
           </ul>
-          <span className="corner">→ 01 · 5 perfiles</span>
+          <span className="corner">→ 01 · {countFor('personal')} perfiles</span>
         </div>
         <div
-          className={`solution-card sol-business ${aud === 'business' ? 'is-active' : ''}`}
-          onClick={() => setAud('business')}>
+          className={`solution-card sol-business ${audience === 'business' ? 'is-active' : ''}`}
+          onClick={() => choose('business')}>
           <span className="tag">— BUSINESS / B2B</span>
           <h3>Business</h3>
           <p>Para áreas de IT y compras corporativas. Volumen, estandarización y soporte directo. Equipamos a tu organización con hardware certificado y duradero, pensado para tus flujos.</p>
@@ -202,59 +389,9 @@ function Solutions() {
             <li>Soporte y reposición priorizada</li>
             <li>Estandarización por perfil</li>
           </ul>
-          <span className="corner">→ 02 · 4 perfiles</span>
+          <span className="corner">→ 02 · {countFor('business')} perfiles</span>
         </div>
       </div>
-
-      {!aud &&
-      <div className="profiles-hint reveal">
-          <span className="hint-arrow">↑</span>
-          <span>Selecciona <strong>Personal</strong> o <strong>Business</strong> para ver los perfiles disponibles</span>
-        </div>
-      }
-
-      {aud &&
-      <div className="profiles-strip is-revealed" key={aud}>
-          <div className="profiles-strip-head">
-            <div className="section-eyebrow" style={{ paddingLeft: 0, margin: 0 }}>
-              <span className="mono">{visible.length} PERFILES · {isBiz ? 'BUSINESS' : 'PERSONAL'}</span>
-            </div>
-            <div className="aud-toggle" role="tablist" aria-label="Audiencia">
-              <button
-              role="tab"
-              aria-selected={!isBiz}
-              className={`aud-opt ${!isBiz ? 'active' : ''}`}
-              onClick={() => setAud('personal')}>
-                <span className="aud-dot"></span>
-                <span>Personal</span>
-                <span className="aud-count mono">05</span>
-              </button>
-              <button
-              role="tab"
-              aria-selected={isBiz}
-              className={`aud-opt ${isBiz ? 'active' : ''}`}
-              onClick={() => setAud('business')}>
-                <span className="aud-dot"></span>
-                <span>Business</span>
-                <span className="aud-count mono">04</span>
-              </button>
-            </div>
-          </div>
-
-          <div className={`profiles-list aud-${aud} count-${visible.length}`}>
-            {visible.map((p, i) =>
-          <div className="profile-item" key={p.name}>
-                <div className="profile-top">
-                  <span className="mono profile-idx">0{i + 1}</span>
-                </div>
-                <div className="name">{p.name}</div>
-                <div className="desc">{p.desc}</div>
-                <div className="price">{p.price}</div>
-              </div>
-          )}
-          </div>
-        </div>
-      }
     </section>);
 }
 
@@ -431,7 +568,7 @@ function Contact() {
 
 }
 
-function Footer() {
+function Footer({ onSelectLinea }) {
   return (
     <footer className="footer">
       <div className="footer-top">
@@ -439,21 +576,20 @@ function Footer() {
         <div className="footer-col">
           <h4>Navegación</h4>
           <ul>
-            <li><a href="#pilares">Pilares</a></li>
-            <li><a href="#quiz">Arriba Alianza</a></li>
-            <li><a href="#soluciones">Soluciones</a></li>
             <li><a href="#productos">Productos</a></li>
+            <li><a href="#quiz">Encuentra tu equipo</a></li>
+            <li><a href="#soluciones">Soluciones</a></li>
             <li><a href="#equipo">Equipo</a></li>
           </ul>
         </div>
         <div className="footer-col">
           <h4>Líneas</h4>
           <ul>
-            <li><a href="?linea=essential#productos">Essential</a></li>
-            <li><a href="?linea=performance#productos">Performance</a></li>
-            <li><a href="?linea=gamer#productos">Gamer</a></li>
-            <li><a href="?linea=designer#productos">Designer</a></li>
-            <li><a href="?linea=programmer#productos">Programmer</a></li>
+            <li><a href="#productos" onClick={() => onSelectLinea && onSelectLinea('essential')}>Essential</a></li>
+            <li><a href="#productos" onClick={() => onSelectLinea && onSelectLinea('performance')}>Performance</a></li>
+            <li><a href="#productos" onClick={() => onSelectLinea && onSelectLinea('gamer')}>Gamer</a></li>
+            <li><a href="#productos" onClick={() => onSelectLinea && onSelectLinea('designer')}>Designer</a></li>
+            <li><a href="#productos" onClick={() => onSelectLinea && onSelectLinea('programmer')}>Programmer</a></li>
           </ul>
         </div>
         <div className="footer-col">
@@ -479,6 +615,11 @@ function Footer() {
 
 function App() {
   useReveal();
+  const [activeLinea, setActiveLinea] = useStateA(() => {
+    const wanted = new URLSearchParams(window.location.search).get('linea');
+    return (wanted && LINEAS[wanted]) ? wanted : Object.keys(LINEAS)[0];
+  });
+  const [audience, setAudience] = useStateA(null);
   useEffectA(() => {
     if (!window.location.hash) return;
     const el = document.querySelector(window.location.hash);
@@ -488,16 +629,14 @@ function App() {
     <>
       <Nav />
       <Hero />
-      <Productos />
-      <Philosophy />
-      <QuizSection />
-      <Marquee />
-      <Manifesto />
-      <Solutions />
+      <Solutions audience={audience} setAudience={setAudience} />
+      <Productos activeLinea={activeLinea} setActiveLinea={setActiveLinea} audience={audience} setAudience={setAudience} />
       <Lenovo />
+      <Philosophy />
+      <QuizSection onSelectLinea={setActiveLinea} />
       <Team />
       <Contact />
-      <Footer />
+      <Footer onSelectLinea={setActiveLinea} />
     </>);
 
 }
